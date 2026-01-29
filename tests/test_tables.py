@@ -23,3 +23,20 @@ def test_table_rejects_improper_nesting() -> None:
 
     with pytest.raises(ValueError, match=r"thead"):
         pc.compile(tree)
+
+
+def test_table_rejects_other_section_misuse_consistently() -> None:
+    cases = [
+        (pc.thead, pc.tbody(pc.tr(pc.td("x"))), "thead"),
+        (pc.tbody, pc.thead(pc.tr(pc.th("x"))), "tbody"),
+        # A table row may only contain th/td in this simplified model.
+        (pc.tr, pc.tr(pc.td("x")), "tr"),
+        (pc.tr, pc.tbody(pc.tr(pc.td("x"))), "tr"),
+        # Table should not directly contain th/td without a row wrapper.
+        (pc.table, pc.th("x"), "table"),
+    ]
+
+    for parent_fn, child_component, parent_tag in cases:
+        tree = pc.table(parent_fn(child_component)) if parent_fn is not pc.table else pc.table(child_component)
+        with pytest.raises(ValueError, match=parent_tag):
+            pc.compile(tree)
