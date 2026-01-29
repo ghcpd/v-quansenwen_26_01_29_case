@@ -15,6 +15,26 @@ python -m pip install -e .[test]
 python -m mini_reflex_table
 ```
 
+## Validation
+
+`pc.compile(...)` validates table structure before rendering to HTML.
+If an invalid table nesting is detected (for example, a `tbody` placed directly under a `thead`), compilation raises a `ValueError` whose message includes the parent tag.
+
+Example:
+
+```python
+from mini_reflex_table import pc
+
+tree = pc.table(
+	pc.thead(
+		pc.tr(pc.th("header")),
+		pc.tbody(pc.tr(pc.td("body"))),
+	)
+)
+
+pc.compile(tree)  # raises ValueError mentioning "thead"
+```
+
 ## Tests
 
 ```bash

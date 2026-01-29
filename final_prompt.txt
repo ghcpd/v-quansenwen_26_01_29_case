@@ -1,0 +1,27 @@
+You are working in a small Python project located in the mini_reflex_table folder. The project builds a tiny component tree for HTML tables via a `pc.*` API (e.g. `pc.table`, `pc.thead`, `pc.tbody`, `pc.tr`, `pc.th`, `pc.td`) and compiles it to HTML.
+
+There is an issue: improper table nesting is currently accepted during compilation. Example: placing a `tbody` under a `thead` should be rejected early with a clear Python exception, rather than silently producing HTML.
+
+Your task: implement table-structure validation during compilation so improper nesting raises a `ValueError` with a clear message.
+
+Constraints and expectations:
+1. Keep changes minimal and focused. Prefer editing existing modules rather than adding many new files.
+2. Avoid heavy dependencies; standard library only (pytest is already used for tests).
+3. Preserve existing API shape and naming (`pc.table`, `pc.thead`, etc.) as much as possible.
+4. The rule to enforce for this project:
+   - A `thead` must not directly contain `tbody` (and similar table-section misuse should be rejected consistently).
+5. The exception must be a `ValueError`, and its message must include the parent component identifier (e.g. include `thead` in the message for a `thead` nesting problem).
+6. Make sure the solution works on Windows line endings and can be applied cleanly using `patch -p1 < ...` if someone later creates a patch from your change.
+
+What to do:
+- Run the tests to observe the current state: `pytest`.
+- Identify where compilation happens and where validation should run (follow the call chain at least 3 levels deep so the fix sits in a natural place).
+- Implement validation so that the improper nesting case raises `ValueError` with a clear message.
+- Re-run tests: `pytest` should be fully green.
+- Briefly explain what you changed and why, and point to the key files/functions.
+- Well documention.
+
+Deliverables in your final response:
+- A short summary of the change (1–4 bullets).
+- The exact command(s) you ran to validate locally.
+- A quick note on where the validation lives (file + function names).
