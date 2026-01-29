@@ -7,7 +7,7 @@ from .elements import tables
 
 
 def compile_component(root: Component) -> str:
-    # Baseline behavior: rendering does not validate table nesting.
+    # Validate table-related components prior to rendering to HTML.
     tables.validate_table_tree(root)
     return to_html(root)
 
